@@ -1,10 +1,13 @@
+# Define python command (defaults to python3 if python is not found)
+PYTHON ?= $(shell command -v python >/dev/null 2>&1 && echo python || echo python3)
+
 .PHONY: all
 all: hip2_ra_dec_mag_bv.dat
 
 # convert
 
 hip2_ra_dec_mag_bv.dat: hip2.dat
-	python hip2_extract.py
+	$(PYTHON) hip2_extract.py
 
 # download & gunzip
 
